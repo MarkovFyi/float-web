@@ -1,0 +1,47 @@
+:root {
+  --bg: #0c0d10;
+  --panel: #16181d;
+  --ink: #ecece8;
+  --muted: #9a9a92;
+  --line: #2a2d33;
+  --accent: #d8d4c8;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, sans-serif; }
+a { color: inherit; }
+.banner {
+  background: #3a2f12;
+  color: #f3e3a8;
+  border-bottom: 1px solid #6a5720;
+  padding: 10px 16px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+}
+.wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+.sub { color: var(--muted); font-size: 14px; margin: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 14px 0; }
+.panel h2 { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+input {
+  width: 100%; background: #0e1014; color: var(--ink); border: 1px solid var(--line);
+  border-radius: 6px; padding: 8px 10px; font-size: 13px;
+}
+.row { margin-bottom: 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+button.act {
+  background: #2a2d33; color: var(--accent); border: 1px solid #3c4048;
+  border-radius: 6px; padding: 8px 12px; font-size: 13px; cursor: pointer;
+}
+button.act:disabled { opacity: 0.45; cursor: not-allowed; }
+button.act.bad { border-color: #5a332c; color: #f0b4aa; }
+.note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+.result { margin-top: 12px; padding: 10px; border-radius: 6px; border: 1px solid var(--line); font-size: 13px; }
+.result.ok { border-color: #355333; }
+.result.fail { border-color: #5a332c; background: #241614; }
+.wallet-slot :global(.wallet-adapter-button) { height: 36px; font-size: 13px; }
