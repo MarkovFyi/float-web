@@ -18,7 +18,7 @@ Deployer ATA after mint (for later airdrops; testers can also ask the deployer f
 - USDC-d ATA `3sHcHvTZ2mZe5pBztZuszLoi2zKsZiVzffeVbihffmDn` — 1000 tokens (raw 1000000000)
 - DEMO ATA `4nKKrZN3aiiFrRXXRycpC8pikZ28EDpEXeKay8FwZhQm` — 1000 tokens (raw 1000000000)
 
-This console is testers-only. Not live Float. No token. No TVL. Venue execute may fail closed if the on-chain path is not shipped.
+This console is testers-only. Not live Float. No token. No TVL. execute_swap is on-chain against the mandate program; the venue is a STUB (demo_swap). Over-cap refusal is on-chain ActionRefused.
 
 Source of program IDs: MarkovFyi/markov-program header + MarkovFyi/markov-sdk FACTS (devnet deploy).
 

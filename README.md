@@ -30,9 +30,9 @@ pnpm install && pnpm dev
 
 Open the local Next.js URL (default `http://localhost:3000`). Connect a **devnet** wallet.
 
-The page has: **register**, **create**, **init vault**, **fund**, **amend**, **pause**, **revoke**, **withdraw**, and **execute (stub)** (client-side fail — this console does not send venue execute).
+The page has: **register**, **create**, **init vault**, **fund**, **amend**, **pause**, **revoke**, **withdraw**, and **execute (STUB)**. Execute sends on-chain `execute_swap` (operator signer, nonce from the mandate account, CPI target demo_swap). It is **not** a client-side fake. demo_swap is a STUB venue.
 
-There is **no unpause** button, **no refresh-mandate panel**, and **no separate ActionRefused panel**. After send, failed txs are not treated as success; `ActionRefused` (action + reason) is parsed from logs and shown in the fail log, with a Solscan link (`cluster=devnet`).
+There is **no unpause** button, **no refresh-mandate panel**, and **no separate ActionRefused panel**. After send, failed txs are not treated as success; `ActionRefused` (action + reason) is parsed from program logs and shown in the fail log, with a Solscan link (`cluster=devnet`). Over-cap: testers amend per-tx cap below the execute amount, then execute — refusal is on-chain.
 
 `register_operator` must be signed by the **operator wallet**. The documented operator `HDkaVzAhAUZo7ngtNXQ49wLideMtmUGewS7AhoEPA3BA` is a **pubkey only** — it is not registered on-chain. Connect that operator key (or register your own second key) and sign register from it. Owner and operator must differ.
 

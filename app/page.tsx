@@ -130,7 +130,11 @@ export default function Page() {
 
   function mandateOwner(): PublicKey {
     if (ownerKey.trim()) return new PublicKey(ownerKey);
-    return needWallet();
+    const w = needWallet();
+    if (operator && w.equals(new PublicKey(operator))) {
+      throw new Error("Paste the mandate owner pubkey. The connected wallet is the operator.");
+    }
+    return w;
   }
 
   return (

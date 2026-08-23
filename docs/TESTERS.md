@@ -24,6 +24,6 @@ The documented operator pubkey above is **not** registered on-chain. `register_o
 3. Switch to the operator wallet and click register operator (that wallet must sign). Then switch back to the owner wallet and paste the operator pubkey.
 4. Paste an emergency_key (pause/revoke only), mandate_id, and an allowlisted mint from the table.
 5. create mandate, init vault, fund, amend, pause, owner withdraw, revoke. There is no unpause and no refresh-mandate panel.
-6. The execute button is a client-side honest fail until the venue execute instruction is wired. demo_swap and demo_yield are STUB venues. There is no separate ActionRefused panel. Refusals show in the fail log (action + reason + Solscan `cluster=devnet`).
+6. Switch to the **operator** wallet (must sign). Paste the mandate **owner** pubkey. Execute sends `execute_swap` to the mandate program (CPI into demo_swap STUB). Not a client-side fake. Over-cap: amend per-tx cap below amount, then execute — the program refuses (`ActionRefused`, e.g. PerTxCapExceeded). There is no separate ActionRefused panel. Refusals show in the fail log (action + reason + Solscan `cluster=devnet`).
 
 Banner on the page: `cluster=devnet, venues=stubs, testers only, not live Float, no token, no TVL`
