@@ -14,6 +14,7 @@ import { mandatePda, operatorPda, vaultPda } from "@/lib/pda";
 import {
   amendPolicyIx,
   createMandateIx,
+  executeSwapIx,
   fundIx,
   initVaultIx,
   ownerWithdrawIx,
@@ -23,6 +24,7 @@ import {
   type PolicyArgs,
 } from "@/lib/ix";
 import { sendIx } from "@/lib/send";
+import { decodeMandate } from "@/lib/decode";
 
 type Log = { kind: "ok" | "fail"; title: string; body: string };
 
@@ -37,6 +39,7 @@ function parseKeys(csv: string): PublicKey[] {
 export default function Page() {
   const { connection } = useConnection();
   const wallet = useWallet();
+  const [ownerKey, setOwnerKey] = useState("");
   const [operator, setOperator] = useState("");
   const [emergency, setEmergency] = useState("");
   const [mandateId, setMandateId] = useState("1");
@@ -58,17 +61,20 @@ export default function Page() {
 
   const derived = useMemo(() => {
     try {
-      if (!wallet.publicKey || !operator) return null;
+      const ownerPk = ownerKey.trim() ? new PublicKey(ownerKey) : wallet.publicKey;
+      if (!ownerPk || !operator) return null;
       const op = new PublicKey(operator);
       const mid = BigInt(mandateId || "0");
-      const [man] = mandatePda(wallet.publicKey, op, mid);
+      const [man] = mandatePda(ownerPk, op, mid);
       const [opPda] = operatorPda(op);
       let vault: string | null = null;
       let ata: string | null = null;
       if (mint) {
         const m = new PublicKey(mint);
         vault = vaultPda(man, m)[0].toBase58();
-        ata = getAssociatedTokenAddressSync(m, wallet.publicKey).toBase58();
+        ata = wallet.publicKey
+          ? getAssociatedTokenAddressSync(m, wallet.publicKey).toBase58()
+          : null;
       }
       return {
         mandate: man.toBase58(),
@@ -79,7 +85,7 @@ export default function Page() {
     } catch {
       return null;
     }
-  }, [wallet.publicKey, operator, mandateId, mint]);
+  }, [wallet.publicKey, ownerKey, operator, mandateId, mint]);
 
   function policy(): PolicyArgs {
     const tokenList = tokens.trim()
@@ -122,12 +128,9 @@ export default function Page() {
     return wallet.publicKey;
   }
 
-  function executeStub() {
-    setLog({
-      kind: "fail",
-      title: "execute refused",
-      body: "VenueExecuteNotShipped. demo_swap and demo_yield are STUB venues. This console does not send venue execute. Honest fail. Not live Float.",
-    });
+  function mandateOwner(): PublicKey {
+    if (ownerKey.trim()) return new PublicKey(ownerKey);
+    return needWallet();
   }
 
   return (
@@ -176,6 +179,10 @@ export default function Page() {
           <h2>Accounts</h2>
           <div className="grid">
             <div className="row">
+              <label>owner pubkey (needed when operator wallet is connected)</label>
+              <input value={ownerKey} onChange={(e) => setOwnerKey(e.target.value)} placeholder="blank = connected wallet is owner" />
+            </div>
+            <div className="row">
               <label>operator pubkey</label>
               <input value={operator} onChange={(e) => setOperator(e.target.value)} placeholder="must differ from owner" />
             </div>
@@ -220,7 +227,7 @@ export default function Page() {
               <input value={expiresAt} onChange={(e) => setExpiresAt(e.target.value)} />
             </div>
             <div className="row">
-              <label>amount (fund / withdraw)</label>
+              <label>amount (fund / withdraw / execute)</label>
               <input value={amount} onChange={(e) => setAmount(e.target.value)} />
             </div>
           </div>
@@ -296,12 +303,36 @@ export default function Page() {
                 ownerWithdrawIx({ owner, mandate: man, ownerAta: ata, vault, amount: BigInt(amount) }),
               ]);
             })}>withdraw</button>
-            <button className="act bad" disabled={busy} onClick={executeStub}>
-              execute (stub)
+            <button className="act bad" disabled={busy} onClick={() => run("execute_swap (STUB)", async () => {
+              const operatorWallet = needWallet();
+              const op = new PublicKey(operator);
+              if (!operatorWallet.equals(op)) {
+                throw new Error("Connect the operator wallet. execute_swap requires the operator as signer.");
+              }
+              const owner = mandateOwner();
+              const m = new PublicKey(mint);
+              const [man] = mandatePda(owner, op, BigInt(mandateId));
+              const [vault] = vaultPda(man, m);
+              const acc = await connection.getAccountInfo(man);
+              if (!acc) throw new Error("mandate account not found on devnet");
+              const decoded = decodeMandate(Buffer.from(acc.data));
+              const nonce = BigInt(decoded.nonce);
+              return sendIx(connection, wallet, [
+                executeSwapIx({
+                  operator: operatorWallet,
+                  mandate: man,
+                  vault,
+                  venueProgram: new PublicKey(DEMO_SWAP_PROGRAM_ID),
+                  amount: BigInt(amount),
+                  nonce,
+                }),
+              ]);
+            })}>
+              execute (STUB)
             </button>
           </div>
           <p className="note">
-            pause and revoke: owner or emergency key. withdraw: owner only, including after revoke. execute is not shipped.
+            pause and revoke: owner or emergency key. withdraw: owner only, including after revoke. execute_swap is sent on-chain (STUB venue demo_swap). Operator wallet must sign. Over-cap: amend per-tx cap below amount, then execute — program emits ActionRefused.
           </p>
           {log ? (
             <div className={`result ${log.kind === "ok" ? "ok" : "fail"}`}>

@@ -208,6 +208,32 @@ export function ownerWithdrawIx(params: {
 
 export { mandatePda, operatorPda };
 
+export function executeSwapIx(params: {
+  operator: PublicKey;
+  mandate: PublicKey;
+  vault: PublicKey;
+  venueProgram: PublicKey;
+  amount: bigint | number;
+  nonce: bigint | number;
+  programId?: string;
+}): TransactionInstruction {
+  const program = pid(params.programId);
+  return new TransactionInstruction({
+    programId: program,
+    keys: [
+      { pubkey: params.operator, isSigner: true, isWritable: false },
+      { pubkey: params.mandate, isSigner: false, isWritable: true },
+      { pubkey: params.vault, isSigner: false, isWritable: false },
+      { pubkey: params.venueProgram, isSigner: false, isWritable: false },
+    ],
+    data: Buffer.concat([
+      anchorDisc("execute_swap"),
+      u64le(params.amount),
+      u64le(params.nonce),
+    ]),
+  });
+}
+
 export function unpauseIx(params: { owner: any; mandate: any; programId?: string; }) {
   const program = pid(params.programId);
   return new TransactionInstruction({
