@@ -17,11 +17,13 @@ Cluster / RPC: Solana **devnet** — `https://api.devnet.solana.com`.
 
 Mint authority is the deployer (`Af1HZgvuD16XVYQzzQTiKH3hToFKx12NPyohpWwBykPy`). A small supply (1000 of each) sits on the deployer ATAs for later airdrop. Ask the deployer for a testers faucet of USDC-d or DEMO; do not treat these as production stables.
 
+The documented operator pubkey above is **not** registered on-chain. `register_operator` must be signed by that operator wallet (or register your own second key and paste that pubkey instead).
+
 1. Install workspace deps, then run the Next.js dev script (see README).
 2. Connect a wallet set to **devnet**.
-3. register operator — use the operator pubkey above (or register your own second key and paste that instead).
-4. In the owner wallet: paste that operator pubkey, an emergency_key (pause/revoke only), mandate_id, and an allowlisted mint from the table.
-5. create mandate, init vault, fund, amend / pause / unpause, stub execute (demo_swap) or owner withdraw, revoke.
-6. refresh mandate to read the account. Watch ActionRefused for program refusals.
+3. Switch to the operator wallet and click register operator (that wallet must sign). Then switch back to the owner wallet and paste the operator pubkey.
+4. Paste an emergency_key (pause/revoke only), mandate_id, and an allowlisted mint from the table.
+5. create mandate, init vault, fund, amend, pause, owner withdraw, revoke. There is no unpause and no refresh-mandate control.
+6. The execute button is a client-side honest fail until the venue execute instruction is wired. demo_swap and demo_yield are STUB venues. Watch ActionRefused (plus Solscan `?cluster=devnet`) when a sent transaction fails.
 
 Banner on the page: cluster=devnet venues=stubs. Not live Float.
