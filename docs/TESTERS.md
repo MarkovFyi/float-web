@@ -2,6 +2,13 @@
 
 Human testers only. Devnet SOL and a testers-owned SPL mint are required. Not live Float.
 
+## Hosted console (rotating)
+
+Testers-only preview (not live Float). This URL is a **rotating** deploy host, not a stable alias:
+
+https://float-450i7me7f-kunals-projects-35d3a237.vercel.app
+
+Do not use markovhq.com. Do not treat this as production.
 Paste these **devnet** pubkeys (confirmed 24 Aug 2026, 00:20 IST / 23 Aug 2026, 18:50 UTC via `spl-token display` / `solana account`):
 
 | What to paste | Pubkey |
