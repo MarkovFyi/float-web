@@ -19,21 +19,23 @@ Human-only repo. Mandate lifecycle on Solana **devnet** against:
 
 See `docs/FACTS.md` and `docs/TESTERS.md`.
 
-## What testers run
+Banner on the page: `cluster=devnet, venues=stubs, testers only, not live Float, no token, no TVL`
 
-Enable Corepack, install deps with this repo's package manager, then run the `dev` script:
+## What testers run
 
 ```bash
 corepack enable
-# then: install, then the dev script (Next.js)
+pnpm install && pnpm dev
 ```
 
 Open the local Next.js URL (default `http://localhost:3000`). Connect a **devnet** wallet.
 
-`register_operator` must be signed by the operator wallet (connect that wallet, then register). The documented operator pubkey in `docs/TESTERS.md` is **not** registered on-chain — register it (or register your own second key and paste that).
+The page has: **register**, **create**, **init vault**, **fund**, **amend**, **pause**, **revoke**, **withdraw**, and **execute (stub)** (client-side fail — this console does not send venue execute).
 
-Create is signed by the owner. Owner and operator must differ. Then init vault, fund, amend, pause, revoke, owner withdraw. There is **no unpause** and **no refresh-mandate** control in this console.
+There is **no unpause** button, **no refresh-mandate panel**, and **no separate ActionRefused panel**. After send, failed txs are not treated as success; `ActionRefused` (action + reason) is parsed from logs and shown in the fail log, with a Solscan link (`cluster=devnet`).
 
-The execute button is a **client-side honest fail** until the venue execute instruction is wired. `demo_swap` and `demo_yield` are STUB venues. Failed on-chain sends surface `ActionRefused` from program logs when present, plus a Solscan devnet link. A signature is never treated as success when `meta.err` is set.
+`register_operator` must be signed by the **operator wallet**. The documented operator `HDkaVzAhAUZo7ngtNXQ49wLideMtmUGewS7AhoEPA3BA` is a **pubkey only** — it is not registered on-chain. Connect that operator key (or register your own second key) and sign register from it. Owner and operator must differ.
+
+Paste **USDC-d** / **DEMO** mints from `docs/FACTS.md`. These are STUB testers-only classic SPL mints. **Not Circle.** Not production USDC.
 
 License: MIT. Site: https://markovhq.com

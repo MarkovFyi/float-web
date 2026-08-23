@@ -58,9 +58,9 @@ export async function sendIx(
   const metaErr = parsed?.meta?.err ?? null;
   const logs = parsed?.meta?.logMessages ?? [];
 
-  if (confirmErr || metaErr) {
+  if (!parsed || confirmErr || metaErr) {
     const refused = parseActionRefusedFromLogs(logs);
-    const fail = metaErr ?? confirmErr;
+    const fail = metaErr ?? confirmErr ?? "transaction missing after confirm";
     if (refused) {
       throw new Error(
         `ActionRefused action=${refused.action} reason=${refused.reason} ${solscan(sig)}`

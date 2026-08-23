@@ -6,8 +6,8 @@ Paste these **devnet** pubkeys (confirmed 24 Aug 2026, 00:20 IST / 23 Aug 2026, 
 
 | What to paste | Pubkey |
 |---|---|
-| operator | `HDkaVzAhAUZo7ngtNXQ49wLideMtmUGewS7AhoEPA3BA` |
-| allowlisted mint USDC-d (STUB testers-only; classic SPL, 6 decimals) | `J83TSeZ1RXEvGpc76bZsZMcFtuPbJHAhUrmyjYc8wdWH` |
+| operator (pubkey only; **not registered**) | `HDkaVzAhAUZo7ngtNXQ49wLideMtmUGewS7AhoEPA3BA` |
+| allowlisted mint USDC-d (STUB testers-only; classic SPL, 6 decimals). **Not Circle.** | `J83TSeZ1RXEvGpc76bZsZMcFtuPbJHAhUrmyjYc8wdWH` |
 | allowlisted mint DEMO (STUB testers-only; classic SPL, 6 decimals) | `5QVUvYnjc1HAc5UUGMxSWsGLkpYx3zbgZQQ6UarfLBf1` |
 | mandate program | `CT2ntFzcG68wx3XXjjcmZRCKjDE52tZtZYirCe6AadPA` |
 | demo_swap (STUB) | `GNNjUtWM85L9tWAm8efk2cFx2i4EkKBdkKuksPRmYbEh` |
@@ -15,15 +15,15 @@ Paste these **devnet** pubkeys (confirmed 24 Aug 2026, 00:20 IST / 23 Aug 2026, 
 
 Cluster / RPC: Solana **devnet** — `https://api.devnet.solana.com`.
 
-Mint authority is the deployer (`Af1HZgvuD16XVYQzzQTiKH3hToFKx12NPyohpWwBykPy`). A small supply (1000 of each) sits on the deployer ATAs for later airdrop. Ask the deployer for a testers faucet of USDC-d or DEMO; do not treat these as production stables.
+Mint authority is the deployer (`Af1HZgvuD16XVYQzzQTiKH3hToFKx12NPyohpWwBykPy`). A small supply (1000 of each) sits on the deployer ATAs for later airdrop. Ask the deployer for a testers faucet of USDC-d or DEMO; do not treat these as production stables. Paste mints from `docs/FACTS.md`. Not Circle.
 
 The documented operator pubkey above is **not** registered on-chain. `register_operator` must be signed by that operator wallet (or register your own second key and paste that pubkey instead).
 
-1. Install workspace deps, then run the Next.js dev script (see README).
+1. Follow README: Corepack, then the install and dev scripts.
 2. Connect a wallet set to **devnet**.
 3. Switch to the operator wallet and click register operator (that wallet must sign). Then switch back to the owner wallet and paste the operator pubkey.
 4. Paste an emergency_key (pause/revoke only), mandate_id, and an allowlisted mint from the table.
-5. create mandate, init vault, fund, amend, pause, owner withdraw, revoke. There is no unpause and no refresh-mandate control.
-6. The execute button is a client-side honest fail until the venue execute instruction is wired. demo_swap and demo_yield are STUB venues. Watch ActionRefused (plus Solscan `?cluster=devnet`) when a sent transaction fails.
+5. create mandate, init vault, fund, amend, pause, owner withdraw, revoke. There is no unpause and no refresh-mandate panel.
+6. The execute button is a client-side honest fail until the venue execute instruction is wired. demo_swap and demo_yield are STUB venues. There is no separate ActionRefused panel. Refusals show in the fail log (action + reason + Solscan `cluster=devnet`).
 
-Banner on the page: cluster=devnet venues=stubs. Not live Float.
+Banner on the page: `cluster=devnet, venues=stubs, testers only, not live Float, no token, no TVL`
