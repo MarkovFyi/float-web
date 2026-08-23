@@ -207,3 +207,15 @@ export function ownerWithdrawIx(params: {
 }
 
 export { mandatePda, operatorPda };
+
+export function unpauseIx(params: { owner: any; mandate: any; programId?: string; }) {
+  const program = pid(params.programId);
+  return new TransactionInstruction({
+    programId: program,
+    keys: [
+      { pubkey: params.owner, isSigner: true, isWritable: false },
+      { pubkey: params.mandate, isSigner: false, isWritable: true },
+    ],
+    data: anchorDisc("unpause"),
+  });
+}
