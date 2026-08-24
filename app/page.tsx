@@ -145,17 +145,18 @@ export default function Page() {
       <div className="wrap">
         <header className="top">
           <div>
-            <h1>Float Devnet Console</h1>
+            <h1>Float Devnet Console <span className="chip">DEVNET</span></h1>
             <p className="sub">
               Invited testers. Mandate lifecycle on Solana devnet. No marketplace.
             </p>
           </div>
           <div className="wallet-slot">
+            <span className="chip">DEVNET</span>
             <WalletMultiButton />
           </div>
         </header>
 
-        <div className="panel">
+        <div className="panel program">
           <h2>Program</h2>
           <p className="mono">mandate {MANDATE_PROGRAM_ID}</p>
           <p className="mono">demo_swap (STUB) {DEMO_SWAP_PROGRAM_ID}</p>
@@ -211,19 +212,19 @@ export default function Page() {
               <input value={tokens} onChange={(e) => setTokens(e.target.value)} />
             </div>
             <div className="row">
-              <label>per-tx cap</label>
+              <label>per-tx cap (test integer)</label>
               <input value={perTxCap} onChange={(e) => setPerTxCap(e.target.value)} />
             </div>
             <div className="row">
-              <label>utc day cap</label>
+              <label>utc day cap (test integer)</label>
               <input value={utcDayCap} onChange={(e) => setUtcDayCap(e.target.value)} />
             </div>
             <div className="row">
-              <label>x402 per-call cap</label>
+              <label>x402 per-call cap (test integer)</label>
               <input value={x402Call} onChange={(e) => setX402Call(e.target.value)} />
             </div>
             <div className="row">
-              <label>x402 utc day cap</label>
+              <label>x402 utc day cap (test integer)</label>
               <input value={x402Day} onChange={(e) => setX402Day(e.target.value)} />
             </div>
             <div className="row">
@@ -240,7 +241,7 @@ export default function Page() {
           </p>
         </div>
 
-        <div className="panel">
+        <div className="panel lifecycle">
           <h2>Lifecycle</h2>
           <div className="actions">
             <button className="act" disabled={busy} onClick={() => run("register_operator", async () => {
@@ -347,6 +348,9 @@ export default function Page() {
             </div>
           ) : null}
         </div>
+        <p className="foot">
+          Testers: follow <code className="mono">docs/TESTERS.md</code> in this repo. Not markovhq.com.
+        </p>
       </div>
     </>
   );

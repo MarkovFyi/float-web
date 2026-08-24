@@ -38,4 +38,4 @@ There is **no unpause** button, **no refresh-mandate panel**, and **no separate 
 
 Paste **USDC-d** / **DEMO** mints from `docs/FACTS.md`. These are STUB testers-only classic SPL mints. **Not Circle.** Not production USDC.
 
-License: MIT. Site: https://markovhq.com
+License: MIT. Testers: `docs/TESTERS.md` (not markovhq.com).
